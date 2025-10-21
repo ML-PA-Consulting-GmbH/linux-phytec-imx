@@ -3872,6 +3872,8 @@ static int lan8814_ptp_probe_once(struct phy_device *phydev)
 
 	shared->phydev = phydev;
 
+	shared->phydev = phydev;
+
 	/* Initialise shared lock for clock*/
 	mutex_init(&shared->shared_lock);
 
