@@ -58,6 +58,14 @@
 		stdout-path = &lpuart1;
 	};
 
+	reserved-memory {
+		ele_reserved: ele-reserved@a4120000 {
+			compatible = "shared-dma-pool";
+			reg = <0 0xa4120000 0 0x100000>;
+			no-map;
+		};
+	};
+
 	/* M-R-SN65HVD234.A0 */
 	reg_can1_en: regulator-can1 {
 		compatible = "regulator-fixed";
@@ -419,4 +427,9 @@
 			MX93_PAD_SD2_VSELECT__USDHC2_VSELECT	0x51e
 		>;
 	};
+};
+
+/* Secure enclave: on 6.12 imx93-phycore-som.dtsi provided this, the 6.18 one does not. */
+&ele_fw2 {
+	memory-region = <&ele_reserved>;
 };
