@@ -25,6 +25,7 @@ static void devm_pci_pwrctrl_slot_power_off(void *data)
 
 	regulator_bulk_disable(slot->num_supplies, slot->supplies);
 	regulator_bulk_free(slot->num_supplies, slot->supplies);
+	kfree(slot->supplies);
 }
 
 static int pci_pwrctrl_slot_probe(struct platform_device *pdev)
